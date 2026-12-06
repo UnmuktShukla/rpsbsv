@@ -44,9 +44,9 @@ export default function EmblemCarousel({ items }: EmblemCarouselProps) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Padding keeps shadow inside the clip box so it isn't cut by hard edges */}
+      {/* Full-screen-width clip box: its edges sit at the screen edges, so the soft shadow is never cut by a visible line and neighbours stay off-screen */}
       <div
-        className="overflow-x-hidden overflow-y-visible py-6 px-3 -mx-1"
+        className="relative left-1/2 w-screen -translate-x-1/2 overflow-x-hidden overflow-y-visible pt-14 pb-20 -mb-6"
         onTouchStart={(e) => {
           setPaused(true);
           touchStartX.current = e.touches[0].clientX;

@@ -132,3 +132,154 @@ body {
     @apply font-sans;
   }
 }
+/* ------------------------------------------------------------------
+   Motion: kept small and purposeful.
+   - .reveal: one entrance per page, for the opening text only.
+     Stagger with style={{ '--i': n }}.
+   - .lift / .press: answers to a pointer (hover, press).
+   - .draw-line: the Academics timeline draws itself as you scroll.
+   Everything here switches off for prefers-reduced-motion.
+   ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal {
+  animation: rise-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+}
+
+.reveal-fade {
+  animation: fade-in 1.4s ease-out both;
+  animation-delay: 150ms;
+}
+
+/* Buttons: a small rise on hover, a small press on click */
+.press {
+  transition: transform 200ms ease, box-shadow 300ms ease;
+}
+.press:hover {
+  transform: translateY(-2px);
+}
+.press:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 80ms;
+}
+
+/* Cards: lift a little under the pointer */
+.lift {
+  transition: transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-6px);
+  }
+}
+
+/* Text links: a gold or maroon line grows from the left on hover */
+.grow-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 300ms ease;
+}
+.grow-underline:hover,
+.grow-underline:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Academics timeline: the line fills as each stage scrolls into view */
+@keyframes draw-down {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.draw-line {
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  .draw-line {
+    animation: draw-down linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-fade,
+  .draw-line {
+    animation: none;
+  }
+  .press,
+  .lift,
+  .grow-underline {
+    transition: none;
+  }
+  .press:hover,
+  .lift:hover {
+    transform: none;
+  }
+}
+
+/* Home gallery: the photo drifts in slowly under the pointer, inside its rounded frame */
+.gallery-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .group:hover > .gallery-photo {
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo { transition: none; }
+  .group:hover > .gallery-photo { transform: none; }
+}
+
+/* Curriculum cards: a faint dotted grid, like journal paper */
+.folder-paper {
+  background-image: radial-gradient(rgba(94, 53, 54, 0.14) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Home admissions band: two identical runs slide left by one run's width, so the loop is seamless */
+@keyframes marquee-slide {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-slide 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-visible .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Sideways card rows: scroll by swipe, trackpad or arrows, without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

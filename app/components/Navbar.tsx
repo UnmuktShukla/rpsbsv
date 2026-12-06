@@ -25,15 +25,16 @@ export default function Navbar(){
     const isHome = pathname === '/';
     const solidHeader = !isHome || scrolled || menuOpen;
 
+    // Track scroll on every page: home uses it to turn the header solid, and
+    // every page uses it to show the header's shadow once content slides under it
     useEffect(() => {
-        if (!isHome) return;
         const onScroll = () => {
             setScrolled(window.scrollY > 10);
         }
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
-    } , [isHome])
+    } , [])
 
     useEffect(() => {
         setMenuOpen(false);
@@ -49,8 +50,11 @@ export default function Navbar(){
     }, [menuOpen]);
 
     return (
+        <>
         <header className={`fixed top-0 left-0 w-full z-80 transition-all duration-300 ease-in-out ${
             solidHeader ? 'bg-[#f9f1e6]/95 backdrop-blur-sm' : ''
+        } ${
+            scrolled && !menuOpen ? 'shadow-[0_1px_0_rgba(94,53,54,0.12),0_4px_10px_-2px_rgba(60,18,20,0.12),0_12px_32px_-8px_rgba(60,18,20,0.40)]' : 'shadow-none'
         }`}>
             <nav className="flex justify-between items-center px-4 py-3 sm:px-5 sm:py-5">
                 {/* Logo */}
@@ -87,7 +91,7 @@ export default function Navbar(){
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        className={`text-[#5e3536] hover:text-[#8b282b] transition-colors ${isActive ? 'border-b-2 border-[#8b282b] text-[#8b282b] font-bold' : '' }`}
+                                        className={`text-[#5e3536] hover:text-[#8b282b] transition-colors ${isActive ? 'border-b-2 border-[#8b282b] text-[#8b282b] font-bold' : 'grow-underline' }`}
                                     >
                                         {link.label}
                                     </Link>
@@ -108,9 +112,12 @@ export default function Navbar(){
                     {menuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
                 </button>
             </nav>
+        </header>
 
-            {/* Mobile drawer */}
+            {/* Mobile drawer: kept outside <header>, whose backdrop-blur would otherwise
+                size this fixed panel to the header instead of the screen */}
             <div
+                inert={!menuOpen}
                 className={`lg:hidden fixed inset-x-0 top-[72px] sm:top-[88px] bottom-0 z-70 bg-[#f9f1e6]/95 backdrop-blur-md transition-opacity duration-300 ${
                     menuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                 }`}
@@ -132,6 +139,6 @@ export default function Navbar(){
                     })}
                 </ul>
             </div>
-        </header>
+        </>
     )
 }
