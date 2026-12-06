@@ -2,7 +2,7 @@ import Link from "next/link";
 import { bodoni_moda } from "../ui/fonts";
 
 // The lines that scroll past. Each run of them is repeated so the loop has no gap.
-const lines = ["Admissions open for 2027", "Nursery to Class 8", "Apply now"];
+const lines = ["Admissions open for 2027", "Nursery to Class 10", "Apply now"];
 
 function Run({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -23,7 +23,7 @@ export default function AdmissionsMarquee() {
   return (
     <Link
       href="/admissions"
-      aria-label="Admissions open for 2027, Nursery to Class 8. Apply now"
+      aria-label="Admissions open for 2027, Nursery to Class 10. Apply now"
       className={`marquee group block overflow-hidden bg-[#8b282b] text-[#F7DF8C] border-y border-[#F7DF8C]/25 shadow-[0_6px_16px_-8px_rgba(40,12,14,0.6)] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F7DF8C] ${bodoni_moda.className}`}
     >
       <span className="marquee-track flex w-max py-2 sm:py-2.5 text-sm sm:text-base tracking-wide">

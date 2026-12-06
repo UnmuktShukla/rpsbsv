@@ -245,7 +245,7 @@ export default async function Page() {
           </div>
         </div>
         <div className="text-sm text-left sm:text-right">
-          <p>© 2026 RPS Bal Sainik Vidyalaya. CBSE Affiliation No. 1234567. All Rights Reserved.</p>
+          <p>© 2026 RPS Bal Sainik Vidyalaya. CBSE Affiliation No. LUCO92794395. All Rights Reserved.</p>
         </div>
       </section>
     </div>

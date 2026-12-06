@@ -10,7 +10,7 @@ import camoBanner from "@/public/camo-banner.png";
 export const metadata: Metadata = {
   title: "Academics | RPS Bal Sainik Vidyalaya",
   description:
-    "A co-educational CBSE school from Nursery to Class 8 that prepares children for the Sainik School and RIMC entrance exams, the first steps towards the National Defence Academy.",
+    "A co-educational CBSE school from Nursery to Class 10 that prepares children for the Sainik School and RIMC entrance exams, the first steps towards the National Defence Academy.",
 };
 
 // The page is built around one question parents ask: how does my child get to a Sainik
@@ -133,7 +133,7 @@ export default function Page() {
           </h1>
           <p style={{ '--i': 2 } as React.CSSProperties} className="reveal mt-8 max-w-2xl text-lg sm:text-xl leading-relaxed text-[#f9f1e6]/80 font-light text-pretty">
             RPS Bal Sainik Vidyalaya is a co-educational CBSE school from Nursery
-            to Class 8. Alongside the CBSE syllabus, we prepare boys and girls for
+            to Class 10. Alongside the CBSE syllabus, we prepare boys and girls for
             the Sainik School and RIMC entrance exams, the schools that send
             many of their students on to the National Defence Academy.
           </p>
@@ -165,7 +165,7 @@ export default function Page() {
           </h2>
           <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[#2b2224] text-pretty">
             Each step opens the next. A child who starts with us in Nursery
-            can sit three entrance exams before leaving in Class 8.
+            can sit three entrance exams by the end of Class 8.
           </p>
 
           {/* Down the page on phones, across it on large screens */}
@@ -335,7 +335,7 @@ export default function Page() {
             Start your child on the road early
           </h2>
           <p className="mt-5 text-base sm:text-lg text-[#f9f1e6]/80 font-light text-pretty">
-            Admissions are open from Nursery to Class 8. The sooner a child
+            Admissions are open from Nursery to Class 10. The sooner a child
             starts, the more time they have to prepare.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row gap-3 sm:gap-5 justify-center items-center">
