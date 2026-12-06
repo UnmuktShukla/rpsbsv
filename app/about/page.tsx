@@ -1,8 +1,9 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { bodoni_moda, tiro_devanagari } from "../ui/fonts";
 import campusImage from "@/public/campus.png";
+import directorImage from "@/public/director.jpg";
 import CamoTorchSection from "../components/CamoTorchSection";
 import camoBg from "@/public/camo-bg.png";
 import camoBanner from "@/public/camo-banner.png";
@@ -56,7 +57,17 @@ function ChapterTitle({ index, theme, id }: { index: number; theme: Theme; id: s
   );
 }
 
-function Portrait({ alt, caption, theme }: { alt: string; caption: string; theme: Theme }) {
+function Portrait({
+  alt,
+  caption,
+  theme,
+  src,
+}: {
+  alt: string;
+  caption: string;
+  theme: Theme;
+  src?: StaticImageData;
+}) {
   const dark = theme === "dark";
   return (
     <figure className="w-full max-w-sm mx-auto lg:mx-0">
@@ -65,12 +76,13 @@ function Portrait({ alt, caption, theme }: { alt: string; caption: string; theme
           dark ? "bg-[#1a1a1a]" : "bg-[#eadfce]"
         } shadow-[0_24px_48px_-16px_rgba(20,6,8,0.45)]`}
       >
-        {/* Placeholder photo: replace with a portrait when available */}
+        {/* Without a portrait, the campus photo stands in */}
         <Image
-          src={campusImage}
+          src={src ?? campusImage}
           alt={alt}
           fill
-          className="object-cover object-center"
+          placeholder={src ? "blur" : "empty"}
+          className={`object-cover ${src ? "object-top" : "object-center"}`}
           sizes="(max-width: 1024px) 90vw, 30vw"
         />
       </div>
@@ -198,6 +210,7 @@ export default function Page() {
             <div className="lg:col-span-5">
               <Portrait
                 theme="dark"
+                src={directorImage}
                 alt="Col Bipin Kumar Shukla (Retd), Director of RPS Bal Sainik Vidyalaya"
                 caption="Col Bipin Kumar Shukla (Retd) served in the Army Education Corps."
               />
