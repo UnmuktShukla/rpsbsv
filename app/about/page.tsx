@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { bodoni_moda, tiro_devanagari } from "../ui/fonts";
 import campusImage from "@/public/campus.png";
 import directorImage from "@/public/director.jpg";
+import principalImage from "@/public/principal.jpg";
 import CamoTorchSection from "../components/CamoTorchSection";
 import camoBg from "@/public/camo-bg.png";
 import camoBanner from "@/public/camo-banner.png";
@@ -254,6 +255,7 @@ export default function Page() {
             <div className="lg:col-span-5 lg:order-2">
               <Portrait
                 theme="light"
+                src={principalImage}
                 alt="Aruna Shukla, Principal of RPS Bal Sainik Vidyalaya"
                 caption="Aruna Shukla has taught in army schools across India for over 20 years."
               />
